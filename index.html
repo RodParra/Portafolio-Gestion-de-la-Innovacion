@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias</title>
+    <style>
+        /* Variables de Diseño (Estilo Minimalista & Muted Pink) */
+        :root {
+            --bg-principal: #fefbfa;
+            --bg-sidebar: #f5ebe8;
+            --texto-dark: #3c3435;
+            --texto-muted: #7d6f70;
+            --accent: #db8b9a;
+            --accent-hover: #e8a7b5;
+            --accent-light: #fbf1f2;
+            --borde: #e8dad7;
+            --sombra: rgba(219, 139, 154, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Menú Lateral */
+        .sidebar {
+            width: 320px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--borde);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .header-portfolio {
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .header-portfolio h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--texto-dark);
+            margin-bottom: 4px;
+        }
+
+        .header-portfolio p {
+            font-size: 0.85rem;
+            color: var(--texto-muted);
+        }
+
+        .unidad-seccion {
+            margin-bottom: 24px;
+        }
+
+        .unidad-titulo {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--texto-muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .lista-actividades {
+            list-style: none;
+        }
+
+        .actividad-item {
+            margin-bottom: 6px;
+        }
+
+        .actividad-link {
+            display: block;
+            padding: 10px 14px;
+            color: var(--texto-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .actividad-link:hover {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding-left: 18px;
+        }
+
+        /* Estado activo cuando la actividad está seleccionada */
+        .actividad-link.active {
+            background-color: var(--accent);
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 12px var(--sombra);
+        }
+
+        /* Área de Visualización Principal */
+        .contenido-principal {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-principal);
+            position: relative;
+        }
+
+        /* Vista previa cuando no hay PDF cargado */
+        .vista-vacia {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px;
+            text-align: center;
+            color: var(--texto-muted);
+        }
+
+        .vista-vacia h2 {
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: var(--texto-dark);
+        }
+
+        /* Contenedor del Visor PDF */
+        .visor-pdf {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none; /* Se activa mediante JavaScript */
+        }
+
+        /* Responsivo básico para pantallas pequeñas */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: 40vh;
+            }
+            .contenido-principal {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="header-portfolio">
+            <h1>Mi Portafolio</h1>
+            <p>Evidencias Académicas</p>
+        </div>
+
+        <div class="unidad-seccion">
+            <div class="unidad-titulo">Unidad 1: Propiedad Intelectual</div>
+            <ul class="lista-actividades">
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Cuestionario1_Unidad1.pdf', this)">
+                        Cuestionario 1.
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Reporte_Taller_Practica1_Unidad1.pdf', this)">
+                        Práctica 1.
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Cuestionario1_3_Trasferencia_Tecnologia_Unidad1.pdf', this)">
+                        Cuestionario 1.3. Transferencia de Tecnología
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Reporte_Taller_Practica1_V2_Unidad1.pdf', this)">
+                        Práctica 1. V2
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Reporte_Taller_Practica2_Unidad1.pdf', this)">
+                        Práctica 2.
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Ensayo_Unidad1.pdf', this)">
+                        Ensayo Unidad 1.
+                    </a>
+                </li>
+
+                
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Reporte_Taller_Practica3_Unidad1.pdf', this)">
+                        Práctica 3.
+                    </a>
+                </li>
+
+                
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Reporte_Taller_Practica4_Unidad1.pdf', this)">
+                        Práctica 4.
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD1-Propiedad-Intelectual/Ensayo_Complementario_Practica4_Unidad1.pdf', this)">
+                        Práctica 4 - Ensayo Complementario
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="unidad-seccion">
+            <div class="unidad-titulo">Unidad 2: Revolución Industrial</div>
+            <ul class="lista-actividades">
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD2-Revolucion-Industrial/Reporte_Taller_Practica5_Unidad2.pdf', this)">
+                        Práctica 5
+                        UNIDAD2-Revolucion-Industrial/Actividad_Complementaria_Practica5_Unidad2.pdf
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD2-Revolucion-Industrial/Ensayo_Complementario_Practica5_Unidad2.pdf', this)">
+                        Práctica 5 - Ensayo Complementario      
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD2-Revolucion-Industrial/Actividad_Complementaria_Practica5_Unidad2.pdf', this)">
+                        Práctica 5 - Tarjeta Perforada
+                        
+                    </a>
+                </li>
+
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD2-Revolucion-Industrial/Reporte_Taller_Practica6_Unidad2.pdf', this)">
+                        Práctica 6
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+                <div class="unidad-seccion">
+            <div class="unidad-titulo">Unidad 2: Revolución Industrial</div>
+            <ul class="lista-actividades">
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD3-Ecosistemas-de-Innovacion/Reporte_Taller_Practica7_Unidad3.pdf', this)">
+                        Práctica 7
+                    </a>
+                </li>
+
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD3-Ecosistemas-de-Innovacion/Reporte_Taller_Practica8_Unidad3.pdf', this)">
+                        Práctica 8
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UNIDAD3-Ecosistemas-de-Innovacion/Reporte_Taller_Practica9_Unidad3.pdf', this)">
+                        Práctica 9
+                    </a>
+                </li>
+
+                <li class="actividad-item">
+                    <a class="actividad-link" onclick="cargarPDF('UUNIDAD3-Ecosistemas-de-Innovacion/Tabla_Comparativa_Practica9_Unidad3.pdf', this)">
+                        Práctica 9 - Tabla Comparativa
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+
+
+
+    </nav>
+
+    <main class="contenido-principal">
+        <div id="vistaVacia" class="vista-vacia">
+            <h2>Bienvenido a mi Portafolio</h2>
+            <p>Aquí se encuentra un listado de todas las actividades realizadas durantes el semestre.</p>
+        </div>
+
+        <iframe id="visor" class="visor-pdf" title="Visor de Evidencias"></iframe>
+    </main>
+
+    <script>
+        function cargarPDF(rutaDefecto, elementoClick) {
+            const visor = document.getElementById('visor');
+            const vistaVacia = document.getElementById('vistaVacia');
+            
+            // Ocultar mensaje de bienvenida y mostrar el visor
+            vistaVacia.style.display = 'none';
+            visor.style.display = 'block';
+            
+            // Cambiar la ruta del PDF dentro del iframe
+            visor.src = rutaDefecto;
+
+            // Quitar la clase 'active' de cualquier otro link seleccionado
+            document.querySelectorAll('.actividad-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Añadir la clase 'active' al link actual para resaltarlo en rosa
+            elementoClick.classList.add('active');
+        }
+    </script>
+</body>
+</html>
